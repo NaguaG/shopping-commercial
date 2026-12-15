@@ -1,11 +1,14 @@
-# 04 — Interview Question Bank
+# 04 — Interview Question Bank (TypeScript · Node.js · NestJS)
 
-Your original Antra list, cleaned up (duplicates merged, typos fixed), grouped by topic, plus many
-added questions.
+The question bank for a **TypeScript / Node.js / NestJS backend** role, grouped by topic. It was
+converted from the original Java/Spring (Antra) list: language-specific questions were replaced
+with their JavaScript, TypeScript, Node.js, NestJS and TypeORM equivalents, and topic areas that
+don't depend on the language (databases, Kafka, Redis, DDD, payments, system design, behavioral)
+were kept.
 
 **Legend**
-- ★ = added question (not in the original list)
 - 🔨 P2 = you **build** this in Part 2 of the project → answer with your own code as the example
+- 🧱 S0 = covered in Stage 0 (foundations) of the roadmap
 - 📖 = read-only topic (not in the project, still asked)
 
 **How to answer any concept question (30–90 seconds):**
@@ -14,139 +17,158 @@ added questions.
 3. **Example from my project** ("In my e-commerce project, I used it for…")
 4. **Trade-off / pitfall** (shows seniority)
 
-Study plan: follow [03 — Learning roadmap](03-learning-roadmap.md); each part lists which IDs to study.
+Study plan: follow [03 — Learning roadmap](03-learning-roadmap.md); each part lists which IDs to
+study. Concept explanations are in [05 — Concepts](05-typescript-node-nestjs-concepts.md).
 
 ---
 
-## 1. Core Java (J)
+## 1. JavaScript (JS) 🧱 S0
 
 | ID | Question |
 |---|---|
-| J-1 | Interface vs abstract class (Java 8+ default/static methods change what?) |
-| J-2 | HashMap vs ConcurrentHashMap (vs Hashtable / `Collections.synchronizedMap`) |
-| J-3 | Array vs ArrayList |
-| J-4 | ArrayList vs LinkedList — time complexity of get/add/remove |
-| J-5 | List vs Set vs Map |
-| J-6 | `==` vs `equals()` |
-| J-7 | `equals()` and `hashCode()` contract — what breaks if you override only one? |
-| J-8 | String vs StringBuilder vs StringBuffer |
-| J-9 | What is an immutable class? How to write one? Why is String immutable? String pool |
-| J-10 | `final` vs `finally` vs `finalize` |
-| J-11 | Overriding vs overloading |
-| J-12 | static vs non-static (why can't a static method call an instance method?) |
-| J-13 | Comparator vs Comparable |
-| J-14 | Access modifiers (private, default, protected, public) |
-| J-15 | Java Collections hierarchy |
-| J-16 | How does HashMap work? (hashing, buckets, collisions, treeify at 8, load factor 0.75, resize) |
-| J-17 | How does ConcurrentHashMap work? (CAS + bucket-level locking, no null keys) |
-| J-18 | ★ Fail-fast vs fail-safe iterators; `ConcurrentModificationException` |
-| J-19 | ★ HashSet internals; TreeMap; LinkedHashMap (how to build an LRU cache) |
-| J-20 | What is serialization? `serialVersionUID` |
-| J-21 | What is `transient`? |
-| J-22 | ★ Generics, type erasure, `? extends` vs `? super` (PECS) |
-| J-23 | Types of exceptions: checked vs unchecked vs Error 🔨 P1 |
-| J-24 | How do you handle exceptions? (try-with-resources, custom exceptions, don't swallow) 🔨 P1 |
-| J-25 | `throw` vs `throws` |
-| J-26 | ★ How do you design custom exceptions and map them to HTTP responses? 🔨 P1 |
-| J-27 | New features in Java 8 |
-| J-28 | Stream API — pros and cons |
-| J-29 | Stream vs Collection |
-| J-30 | Lambda expressions — pros and cons |
-| J-31 | `@FunctionalInterface`; built-ins: Function, Predicate, Supplier, Consumer |
-| J-32 | ★ Optional — correct and incorrect usage |
-| J-33 | ★ `map` vs `flatMap`; intermediate vs terminal operations; lazy evaluation |
-| J-34 | ★ Parallel streams — when they hurt |
-| J-35 | ★ Java 11–21 features: `var`, records, text blocks, switch expressions, sealed classes, pattern matching, virtual threads |
-| J-36 | ★ Record vs class vs Lombok `@Data` 🔨 P1 (DTOs as records) |
-| J-37 | How does garbage collection work? (generations, G1, ZGC, stop-the-world) |
-| J-38 | ★ Heap vs stack; can Java leak memory? Types of `OutOfMemoryError` |
-| J-39 | ★ JVM vs JRE vs JDK; class loading |
-| J-40 | What is ThreadLocal? Why can it leak in thread pools? |
-| J-41 | How does optimistic locking work? 🔨 P2 |
-| J-42 | What does an exclusive (pessimistic) lock do? 🔨 P7 |
-| J-43 | ★ Shallow vs deep copy |
-| J-44 | ★ Is Java pass-by-value or pass-by-reference? |
+| JS-1 | `var` vs `let` vs `const` |
+| JS-2 | Primitive types vs objects; what does `typeof null` return and why? |
+| JS-3 | `==` vs `===` |
+| JS-4 | `null` vs `undefined` |
+| JS-5 | Truthy and falsy values — what bug can `if (stock)` cause? |
+| JS-6 | Hoisting and the temporal dead zone |
+| JS-7 | Scope and closures — give an example |
+| JS-8 | How is `this` decided? Arrow functions vs regular functions |
+| JS-9 | `call` vs `apply` vs `bind` |
+| JS-10 | Prototypes and prototypal inheritance; is `class` just syntax sugar? |
+| JS-11 | Are objects passed by value or by reference? |
+| JS-12 | Shallow vs deep copy (spread, `structuredClone`) |
+| JS-13 | Destructuring, spread and rest |
+| JS-14 | `map` vs `forEach` vs `filter` vs `reduce` vs `find` vs `some`/`every` |
+| JS-15 | Which array methods mutate (`push`, `sort`, `splice`) and which return new arrays? |
+| JS-16 | `Map`/`Set` vs plain objects; what is a `WeakMap` for? |
+| JS-17 | Callbacks and "callback hell" |
+| JS-18 | Promises: states (pending, fulfilled, rejected), chaining with `then`/`catch` |
+| JS-19 | `async`/`await` — how do you handle errors? |
+| JS-20 | What does `await` actually do? Does it block the thread? |
+| JS-21 | Optional chaining `?.` and nullish coalescing `??` vs `\|\|` |
+| JS-22 | Modules: named vs default exports |
+| JS-23 | `const` vs `Object.freeze` — what is really immutable? |
+| JS-24 | Why is `0.1 + 0.2 !== 0.3`? How do you store money? 🔨 P1 |
+| JS-25 | Built-in error types; writing custom `Error` subclasses 🔨 P1 |
+| JS-26 | How do you design errors and map them to HTTP responses? 🔨 P1 |
+| JS-27 | `JSON.stringify` pitfalls (`Date`, `bigint`, `undefined`, circular objects) |
+| JS-28 | Generators and iterators (know the idea) |
+| JS-29 | Debounce vs throttle |
+| JS-30 | Which modern JS (ES2015+) features do you use most? |
 
-## 2. OOP & SOLID (OOP)
+## 2. TypeScript (TS) 🧱 S0
+
+| ID | Question |
+|---|---|
+| TS-1 | What is TypeScript and why use it? Do types exist at runtime? |
+| TS-2 | `type` vs `interface` |
+| TS-3 | `any` vs `unknown` vs `never` |
+| TS-4 | Union vs intersection types |
+| TS-5 | Literal types; `enum` vs a union of string literals |
+| TS-6 | Type narrowing: `typeof`, `instanceof`, `in`, discriminated unions |
+| TS-7 | Exhaustiveness checking with `never` 🔨 P2 |
+| TS-8 | Generics and constraints (`<T extends …>`) |
+| TS-9 | Utility types: `Partial`, `Pick`, `Omit`, `Record`, `Readonly`, `ReturnType` |
+| TS-10 | Structural vs nominal typing; branded types (e.g. `OrderId`) |
+| TS-11 | `strictNullChecks`; optional property `x?: T` vs `x: T \| undefined` |
+| TS-12 | Access modifiers; `private` vs `#private`; `readonly` |
+| TS-13 | Abstract class vs interface — and why NestJS needs abstract classes (or tokens) for DI 🔨 P1 |
+| TS-14 | What are decorators and how does NestJS use them? |
+| TS-15 | Type assertions (`as`) and the non-null operator `!` — why are they risky? |
+| TS-16 | User-defined type guards (`value is T`) |
+| TS-17 | `keyof`, `typeof`, indexed access types, mapped types |
+| TS-18 | Conditional types and `infer` (know the idea) |
+| TS-19 | Important `tsconfig.json` options (`strict`, `target`, `module`, `paths`) |
+| TS-20 | `.d.ts` declaration files and `@types/*` packages |
+| TS-21 | Types are erased at runtime — so how do you validate external input (HTTP, Kafka)? 🔨 P1 P4 |
+| TS-22 | Function overloads |
+| TS-23 | The `satisfies` operator |
+| TS-24 | How would you model a state machine with types? 🔨 P2 |
+| TS-25 | Common TypeScript mistakes you have seen |
+
+## 3. Node.js runtime and concurrency (NODE)
+
+| ID | Question |
+|---|---|
+| NODE-1 | What is Node.js? (V8 + libuv) What is it good and bad at? 🧱 S0 |
+| NODE-2 | "Node is single-threaded" — what does that really mean? 🧱 S0 |
+| NODE-3 | Explain the event loop and its phases 🧱 S0 |
+| NODE-4 | Microtasks vs macrotasks; `process.nextTick` vs `setImmediate` vs `setTimeout(fn, 0)` 🧱 S0 |
+| NODE-5 | Blocking vs non-blocking I/O; why never use `*Sync` functions in request handlers 🔨 P5 |
+| NODE-6 | The libuv thread pool — what uses it (fs, `dns.lookup`, crypto, zlib)? `UV_THREADPOOL_SIZE` |
+| NODE-7 | How do you handle CPU-heavy work? (`worker_threads`) |
+| NODE-8 | `cluster` vs `worker_threads` vs `child_process` vs running more containers |
+| NODE-9 | CommonJS vs ES modules |
+| NODE-10 | `package.json`, `package-lock.json`, semver; `npm ci` vs `npm install` 🔨 P0 |
+| NODE-11 | `dependencies` vs `devDependencies` vs `peerDependencies` |
+| NODE-12 | Environment variables and the `process` object; how do you validate config? 🔨 P0 |
+| NODE-13 | Can race conditions happen in single-threaded Node? Show one and fix it 🔨 P2 |
+| NODE-14 | `Promise.all` vs `allSettled` vs `race` vs `any` |
+| NODE-15 | Unhandled promise rejections — what happens and how do you handle them? |
+| NODE-16 | Floating promises (a forgotten `await`) — what goes wrong and how do you prevent it? |
+| NODE-17 | The `EventEmitter` pattern 🔨 P4 |
+| NODE-18 | Streams: readable, writable, transform; backpressure; `pipeline` |
+| NODE-19 | What is a `Buffer`? |
+| NODE-20 | Memory leaks in Node: common causes and how to find them (heap snapshots) 🔨 P9 |
+| NODE-21 | How V8 garbage collection works (young and old generations) |
+| NODE-22 | Graceful shutdown: SIGTERM, stop accepting requests, drain consumers, close pools 🔨 P4 |
+| NODE-23 | What is `AsyncLocalStorage` and why is it useful? 🔨 P2 P9 |
+| NODE-24 | How do you profile a slow Node.js app? (`--inspect`, event-loop lag, clinic.js) |
+| NODE-25 | Where did you deal with concurrency in your project? 🔨 |
+
+## 4. OOP and SOLID (OOP)
 
 | ID | Question |
 |---|---|
 | OOP-1 | What is OOP? The 4 pillars: encapsulation, inheritance, polymorphism, abstraction |
 | OOP-2 | Encapsulation — example from your code 🔨 P2 (`Order` changes status only through methods) |
-| OOP-3 | Compile-time vs runtime polymorphism |
+| OOP-3 | Polymorphism in TypeScript (method overriding, interfaces, structural typing) |
 | OOP-4 | Abstraction vs encapsulation |
-| OOP-5 | SOLID principles — one example each |
-| OOP-6 | ★ Composition vs inheritance — which do you prefer and why? |
+| OOP-5 | SOLID principles — one example each (in NestJS terms) |
+| OOP-6 | Composition vs inheritance — which do you prefer and why? |
 
-## 3. Multithreading & Concurrency (MT)
-
-| ID | Question |
-|---|---|
-| MT-1 | Process vs thread |
-| MT-2 | Thread life cycle (NEW, RUNNABLE, BLOCKED, WAITING, TIMED_WAITING, TERMINATED) |
-| MT-3 | Ways to create threads; how many threads should you create? (CPU-bound vs IO-bound) |
-| MT-4 | Runnable vs Callable |
-| MT-5 | What is ExecutorService and why use it? Types of thread pools |
-| MT-6 | Future vs CompletableFuture |
-| MT-7 | ★ CompletableFuture: `thenApply` vs `thenCompose`, `allOf`, `exceptionally` |
-| MT-8 | What is synchronization? synchronized method vs block |
-| MT-9 | What is `volatile`? Visibility and happens-before |
-| MT-10 | `wait()` / `notify()` / `notifyAll()` |
-| MT-11 | `sleep()` vs `wait()` |
-| MT-12 | What is `join()`? |
-| MT-13 | ★ Deadlock: 4 conditions, how to prevent and detect |
-| MT-14 | ★ ReentrantLock vs synchronized; ReadWriteLock |
-| MT-15 | ★ Atomic classes and CAS |
-| MT-16 | ★ CountDownLatch vs CyclicBarrier vs Semaphore |
-| MT-17 | ★ Producer–consumer with BlockingQueue |
-| MT-18 | ★ Show a race condition and fix it 🔨 P2 (two buyers, last item) |
-| MT-19 | ★ Thread-safe singleton (see DP-6) |
-| MT-20 | ★ Virtual threads (Java 21) vs platform threads |
-| MT-21 | ★ ThreadPoolExecutor parameters: core size, max size, queue, rejection policy |
-| MT-22 | ★ `@Async` in Spring — how it works and pitfalls 🔨 P5 |
-| MT-23 | ★ ForkJoinPool and work stealing |
-| MT-24 | ★ Why immutable objects are thread-safe |
-| MT-25 | ★ Where did you use concurrency in your project? |
-
-## 4. Spring & Spring Boot (SP)
+## 5. NestJS (NEST)
 
 | ID | Question |
 |---|---|
-| SP-1 | Spring Framework vs Spring Boot |
-| SP-2 | Spring Boot Actuator 🔨 P9 |
-| SP-3 | What are IoC, DI, AOP? |
-| SP-4 | AOP terms: aspect, join point, pointcut, advice; JDK proxy vs CGLIB |
-| SP-5 | Types of injection (constructor, setter, field) — which is preferred and why? |
-| SP-6 | Bean life cycle |
-| SP-7 | What is DispatcherServlet? Main Spring MVC components |
-| SP-8 | BeanFactory vs ApplicationContext |
-| SP-9 | Bean scopes — which is the default? |
-| SP-10 | `@Autowired` vs `@Qualifier` (and `@Primary`) |
-| SP-11 | What is `@SpringBootApplication`? How does auto-configuration work? |
-| SP-12 | `@Component` vs `@Service` vs `@Repository` |
-| SP-13 | `@Controller` vs `@RestController` |
-| SP-14 | `@RequestBody` vs `@ResponseBody` |
-| SP-15 | `@PathVariable` vs `@RequestParam` |
-| SP-16 | `@Transactional`: propagation, isolation, rollback rules, `readOnly`, self-invocation pitfall 🔨 P2 |
-| SP-17 | What is a circular dependency? How to fix it? |
-| SP-18 | BeanFactory vs FactoryBean |
-| SP-19 | `@Async` |
-| SP-20 | ★ Profiles; `@ConfigurationProperties` vs `@Value` |
-| SP-21 | ★ Filter vs HandlerInterceptor vs AOP aspect |
-| SP-22 | ★ `@RestControllerAdvice` / `@ExceptionHandler` 🔨 P1 |
-| SP-23 | ★ Bean Validation (`@Valid`, `@NotNull`, custom validator) 🔨 P1 |
-| SP-24 | ★ What are starters? |
-| SP-25 | ★ `@Scheduled` — what happens with 3 instances? (ShedLock) 🔨 P7 |
-| SP-26 | ★ Spring events, `@TransactionalEventListener` |
-| SP-27 | ★ What happens when a Spring Boot app starts? |
-| SP-28 | ★ RestTemplate vs WebClient vs RestClient |
-| SP-29 | ★ Spring MVC vs WebFlux |
-| SP-30 | ★ What changed from Spring Boot 2 to 3? (your resume) |
-| SP-31 | ★ Why `javax.*` → `jakarta.*`? |
-| SP-32 | ★ Spring Security 5 → 6 configuration changes |
-| SP-33 | ★ How do you plan a framework migration safely? (how you used Claude Code + tests) |
+| NEST-1 | What is NestJS? Why use it instead of plain Express? 🧱 S0 |
+| NEST-2 | Express vs Fastify platform adapters |
+| NEST-3 | Modules: `imports`, `providers`, `controllers`, `exports`; feature, shared and global modules |
+| NEST-4 | What is a provider? What does `@Injectable()` do? |
+| NEST-5 | How does Nest's dependency injection resolve constructor parameters? (`emitDecoratorMetadata`, `reflect-metadata`) |
+| NEST-6 | Custom providers: `useClass`, `useValue`, `useFactory`, `useExisting`; injection tokens 🔨 P1 P3 |
+| NEST-7 | Why can't you inject an interface? Alternatives (abstract class, string or symbol token) 🔨 P1 |
+| NEST-8 | Provider scopes: default (singleton), `REQUEST`, `TRANSIENT` — costs of request scope |
+| NEST-9 | Circular dependencies: `forwardRef()`, and why redesigning is usually better |
+| NEST-10 | Dynamic modules: `forRoot`, `forRootAsync`, `forFeature` |
+| NEST-11 | What happens when a Nest app starts? (`NestFactory`, module scan, DI graph, lifecycle hooks, `listen`) 🔨 P0 |
+| NEST-12 | Controllers and route decorators; `@Param` vs `@Query` vs `@Body` vs `@Headers` 🔨 P1 |
+| NEST-13 | DTOs, class-validator and class-transformer; `ValidationPipe` options (`whitelist`, `transform`) 🔨 P1 |
+| NEST-14 | Pipes: built-in (`ParseUUIDPipe`, `ParseIntPipe`) and custom pipes |
+| NEST-15 | Guards: what they do, `ExecutionContext`, `Reflector` 🔨 P8 |
+| NEST-16 | Interceptors: use cases; why they use RxJS Observables |
+| NEST-17 | Exception filters; the `HttpException` hierarchy; a global filter for domain errors 🔨 P1 |
+| NEST-18 | Middleware vs guard vs interceptor vs pipe vs filter — order in the request lifecycle |
+| NEST-19 | Custom decorators: `createParamDecorator` (`@CurrentUser`), `SetMetadata` (`@Roles`, `@Public`) 🔨 P8 |
+| NEST-20 | Configuration with `@nestjs/config`; validating environment variables 🔨 P0 |
+| NEST-21 | Transactions in NestJS + TypeORM: `DataSource.transaction`, `QueryRunner`, `@Transactional()` 🔨 P2 |
+| NEST-22 | Lifecycle hooks: `onModuleInit`, `onApplicationBootstrap`, `onModuleDestroy`, `onApplicationShutdown` 🔨 P4 |
+| NEST-23 | Task scheduling with `@Cron` / `@Interval` — what happens with 3 instances? 🔨 P7 |
+| NEST-24 | In-process events (`@nestjs/event-emitter`) vs Kafka — when to use each 🔨 P4 |
+| NEST-25 | Caching: `@nestjs/cache-manager`, `CacheInterceptor` vs manual cache-aside 🔨 P3 |
+| NEST-26 | Health checks with `@nestjs/terminus` 🔨 P9 |
+| NEST-27 | Logging: built-in `Logger` vs pino; structured logs 🔨 P9 |
+| NEST-28 | Testing: `Test.createTestingModule`, `overrideProvider`, e2e tests 🔨 P1 |
+| NEST-29 | OpenAPI / Swagger with `@nestjs/swagger` |
+| NEST-30 | `@nestjs/microservices`: transports; `@MessagePattern` vs `@EventPattern` 📖 |
+| NEST-31 | Nest monorepo mode: apps and libs 📖 |
+| NEST-32 | How do you structure a large NestJS app? (feature modules, DDD layers) 🔨 |
+| NEST-33 | NestJS performance: Fastify, avoiding request scope, compression, connection pools 📖 |
+| NEST-34 | How would you upgrade a NestJS major version safely? 📖 |
+| NEST-35 | RxJS basics in NestJS: Observable vs Promise |
 
-## 5. REST & HTTP (REST)
+## 6. REST and HTTP (REST)
 
 | ID | Question |
 |---|---|
@@ -154,43 +176,43 @@ Study plan: follow [03 — Learning roadmap](03-learning-roadmap.md); each part 
 | REST-2 | HTTP status codes — the main 2xx, 3xx, 4xx, 5xx |
 | REST-3 | POST vs PUT vs PATCH |
 | REST-4 | RESTful principles |
-| REST-5 | ★ Safe vs idempotent methods |
-| REST-6 | ★ API versioning options |
-| REST-7 | ★ Pagination, filtering, sorting 🔨 P1 |
-| REST-8 | ★ 401 vs 403; 400 vs 422; when 409? |
-| REST-9 | ★ What is an Idempotency-Key header and how did you implement it? 🔨 P2 |
-| REST-10 | ★ REST vs GraphQL vs gRPC |
-| REST-11 | ★ How do you document APIs? (OpenAPI / Swagger) |
-| REST-12 | ★ How would you rate-limit an API? |
+| REST-5 | Safe vs idempotent methods |
+| REST-6 | API versioning options (NestJS `enableVersioning`) |
+| REST-7 | Pagination, filtering, sorting 🔨 P1 |
+| REST-8 | 401 vs 403; 400 vs 422; when 409? |
+| REST-9 | What is an `Idempotency-Key` header and how did you implement it? 🔨 P2 |
+| REST-10 | REST vs GraphQL vs gRPC |
+| REST-11 | How do you document APIs? (OpenAPI / `@nestjs/swagger`) |
+| REST-12 | How would you rate-limit an API? (`@nestjs/throttler`, Redis token bucket) |
 
-## 6. Hibernate & Spring Data JPA (JPA)
+## 7. TypeORM and ORMs (ORM)
 
 | ID | Question |
 |---|---|
-| JPA-1 | What is Hibernate / ORM? |
-| JPA-2 | JDBC vs JPA vs Hibernate vs Spring Data JPA |
-| JPA-3 | Entity states: transient, managed, detached, removed |
-| JPA-4 | Persistence context, first-level cache, dirty checking |
-| JPA-5 | `save()` vs `saveAndFlush()`; when does flush happen? |
-| JPA-6 | Derived queries vs `@Query` vs native queries |
-| JPA-7 | Projections / DTO queries |
-| JPA-8 | ★ Why Flyway/Liquibase instead of `ddl-auto`? 🔨 P1 |
-| JPA-9 | Lazy vs eager loading; defaults per relationship |
-| JPA-10 | `LazyInitializationException`; what is open-in-view? |
-| JPA-11 | How do you identify and solve the N+1 problem? 🔨 P2 |
-| JPA-12 | Cascade types, `orphanRemoval` |
-| JPA-13 | Relationship mapping: owning side, `mappedBy` 🔨 P2 (Order ↔ OrderItem) |
-| JPA-14 | ★ Second-level cache |
-| JPA-15 | Optimistic vs pessimistic locking — how to implement (`@Version`, `@Lock`) 🔨 P2 P7 |
-| JPA-16 | ★ How do you handle `OptimisticLockException`? (retry) |
-| JPA-17 | ★ Transaction isolation in JPA / Spring |
-| JPA-18 | ★ Batch inserts and updates |
-| JPA-19 | ★ Query performance checklist (indexes, fetch joins, projections, pagination) |
-| JPA-20 | ★ How to implement equals/hashCode for entities |
-| JPA-21 | ★ Benefits of `@Transactional(readOnly = true)` |
-| JPA-22 | ★ Pitfalls: bidirectional `toString` loops, huge collections, `ddl-auto` in prod |
+| ORM-1 | What is an ORM? Pros and cons |
+| ORM-2 | Raw SQL (`pg`) vs query builder vs ORM; TypeORM vs Prisma vs MikroORM vs Drizzle |
+| ORM-3 | Entities and column decorators; mapping an entity to a Postgres schema 🔨 P1 |
+| ORM-4 | Repository API vs `EntityManager` vs `QueryBuilder` |
+| ORM-5 | `save()` vs `insert()` vs `update()` — what does `save()` actually do? |
+| ORM-6 | Find options vs query builder vs raw queries |
+| ORM-7 | Selecting only the columns you need; mapping to DTOs |
+| ORM-8 | Why migrations instead of `synchronize: true`? 🔨 P1 |
+| ORM-9 | Lazy vs eager relations in TypeORM |
+| ORM-10 | Relations: `OneToMany` / `ManyToOne`, owning side, `JoinColumn` 🔨 P2 (Order ↔ OrderItem) |
+| ORM-11 | How do you find and fix the N+1 problem? 🔨 P2 |
+| ORM-12 | Cascade options; orphaned rows |
+| ORM-13 | Transactions: `DataSource.transaction`, `QueryRunner`, `@Transactional()` 🔨 P2 |
+| ORM-14 | Choosing an isolation level for a TypeORM transaction |
+| ORM-15 | Optimistic vs pessimistic locking (`@VersionColumn`, `setLock('pessimistic_write')`) 🔨 P2 P7 |
+| ORM-16 | How do you handle `OptimisticLockVersionMismatchError`? (retry) |
+| ORM-17 | `SELECT … FOR UPDATE SKIP LOCKED` with TypeORM 🔨 P4 P7 |
+| ORM-18 | Batch inserts and updates |
+| ORM-19 | Query performance checklist (indexes, joins, projections, pagination) |
+| ORM-20 | Why does `pg` return `BIGINT` as a string, and how do you handle it? 🔨 P1 |
+| ORM-21 | Why separate the domain model from the persistence entity? 🔨 P1 |
+| ORM-22 | Pitfalls: `synchronize` in production, query logging, connection pool size |
 
-## 7. Databases & SQL (DB)
+## 8. Databases and SQL (DB)
 
 | ID | Question |
 |---|---|
@@ -206,14 +228,14 @@ Study plan: follow [03 — Learning roadmap](03-learning-roadmap.md); each part 
 | DB-10 | UNION vs UNION ALL |
 | DB-11 | DELETE vs TRUNCATE vs DROP |
 | DB-12 | Primary key vs unique key vs foreign key |
-| DB-13 | ★ Database deadlocks — cause and prevention |
-| DB-14 | ★ `SELECT ... FOR UPDATE` and `SKIP LOCKED` 🔨 P4 (outbox poller) P7 |
+| DB-13 | Database deadlocks — cause and prevention |
+| DB-14 | `SELECT ... FOR UPDATE` and `SKIP LOCKED` 🔨 P4 (outbox poller) P7 |
 | DB-15 | SQL vs NoSQL — when to use each |
 | DB-16 | NoSQL types: document, key-value, wide-column, graph |
 | DB-17 | CAP theorem |
-| DB-18 | ★ Replication and read replicas |
-| DB-19 | ★ Sharding vs partitioning |
-| DB-20 | ★ Connection pooling (HikariCP) |
+| DB-18 | Replication and read replicas |
+| DB-19 | Sharding vs partitioning |
+| DB-20 | Connection pooling (`pg` pool size, PgBouncer) |
 
 ### SQL to write (practise on paper)
 
@@ -230,10 +252,10 @@ Assume `employees(id, name, salary, dept_id, manager_id)`, `customers(id, name)`
 | DB-26 | Revenue per day, last 30 days | `SELECT DATE(created_at) d, SUM(total) FROM orders WHERE created_at >= NOW() - INTERVAL '30 days' GROUP BY d ORDER BY d;` |
 | DB-27 | Running total of revenue | `SELECT created_at, total, SUM(total) OVER (ORDER BY created_at) AS running FROM orders;` |
 | DB-28 | Delete duplicates, keep lowest id | `DELETE FROM employees a USING employees b WHERE a.name = b.name AND a.id > b.id;` |
-| DB-29 | ★ 🔨 P7 Completed payments with no ledger entry | `SELECT p.id FROM payments.payments p LEFT JOIN ledger.journal_entries j ON j.reference_type = 'PAYMENT' AND j.reference_id = p.id WHERE p.status = 'COMPLETED' AND j.id IS NULL;` |
-| DB-30 | ★ 🔨 Top 5 products by quantity sold | `SELECT product_id, SUM(quantity) q FROM orders.order_items GROUP BY product_id ORDER BY q DESC LIMIT 5;` |
+| DB-29 | 🔨 P7 Completed payments with no ledger entry | `SELECT p.id FROM payments.payments p LEFT JOIN ledger.journal_entries j ON j.reference_type = 'PAYMENT' AND j.reference_id = p.id WHERE p.status = 'COMPLETED' AND j.id IS NULL;` |
+| DB-30 | 🔨 Top 5 products by quantity sold | `SELECT product_id, SUM(quantity) q FROM orders.order_items GROUP BY product_id ORDER BY q DESC LIMIT 5;` |
 
-## 8. Domain-Driven Design (DDD) 🔨 whole project
+## 9. Domain-Driven Design (DDD) 🔨 whole project
 
 | ID | Question |
 |---|---|
@@ -243,14 +265,14 @@ Assume `employees(id, name, salary, dept_id, manager_id)`, `customers(id, name)`
 | DDD-4 | Entity vs value object (`Order` vs `Money`) |
 | DDD-5 | Aggregate and aggregate root — rules (one transaction per aggregate, reference by ID) |
 | DDD-6 | Domain event — naming, contents |
-| DDD-7 | Repository in DDD vs DAO |
+| DDD-7 | Repository in DDD vs DAO vs a TypeORM `Repository<T>` |
 | DDD-8 | Domain service vs application service |
 | DDD-9 | Anti-corruption layer |
 | DDD-10 | Context map — how do your modules depend on each other? |
 | DDD-11 | Modular monolith vs microservices — how DDD helps either |
-| DDD-12 | How did you apply DDD in your project? (your 2-minute answer) |
+| DDD-12 | How did you apply DDD in a NestJS project? (your 2-minute answer) |
 
-## 9. Kafka & Event-Driven Architecture (K) 🔨 P4–P6
+## 10. Kafka and event-driven architecture (K) 🔨 P4–P6
 
 | ID | Question |
 |---|---|
@@ -259,23 +281,23 @@ Assume `employees(id, name, salary, dept_id, manager_id)`, `customers(id, name)`
 | K-3 | Producer, consumer, consumer group |
 | K-4 | How does Kafka guarantee ordering? (key → same partition) |
 | K-5 | What is rebalancing? |
-| K-6 | Auto vs manual offset commit |
+| K-6 | Auto vs manual offset commit — when do you commit in your consumer? |
 | K-7 | At-most-once vs at-least-once vs exactly-once |
 | K-8 | Idempotent producer; `acks=all`; `min.insync.replicas` |
 | K-9 | Kafka transactions / exactly-once — limits |
 | K-10 | Replication factor, leader, ISR |
 | K-11 | KRaft vs ZooKeeper |
 | K-12 | Retry strategies (blocking vs non-blocking retry topics) |
-| K-13 | What is a DLQ? How do you replay it? (your resume) |
+| K-13 | What is a DLQ? How do you replay it? |
 | K-14 | What is a poison message? |
 | K-15 | Consumer lag — how to monitor and fix |
 | K-16 | Transactional outbox pattern — what problem does it solve? |
-| K-17 | Idempotent consumer — how? (your resume) |
-| K-18 | Kafka vs RabbitMQ |
+| K-17 | Idempotent consumer — how? |
+| K-18 | Kafka vs RabbitMQ vs BullMQ (Redis-based job queue, common in Node) |
 | K-19 | Schema evolution (Avro / JSON schema, schema registry) |
 | K-20 | Event-driven architecture — pros and cons |
 
-## 10. Caching & Redis (RED) 🔨 P3
+## 11. Caching and Redis (RED) 🔨 P3
 
 | ID | Question |
 |---|---|
@@ -286,143 +308,143 @@ Assume `employees(id, name, salary, dept_id, manager_id)`, `customers(id, name)`
 | RED-5 | Cache-aside vs write-through vs write-behind |
 | RED-6 | Cache invalidation strategies |
 | RED-7 | Cache stampede, penetration, avalanche — and fixes |
-| RED-8 | Distributed lock with Redis (`SET NX PX`, Redisson) |
+| RED-8 | Distributed lock with Redis (`SET NX PX`, Redlock) |
 | RED-9 | Redis Sentinel vs Cluster |
-| RED-10 | Spring Cache: `@Cacheable`, `@CachePut`, `@CacheEvict` |
+| RED-10 | Caching in NestJS: `@nestjs/cache-manager` vs `ioredis` by hand |
 | RED-11 | What should you NOT cache? |
-| RED-12 | Redis vs Memcached |
+| RED-12 | Redis vs Memcached; Redis vs an in-process `Map` cache in Node |
 
-## 11. Spring Security, OAuth2, JWT, RBAC (SEC) 🔨 P8
+## 12. Security: OAuth2, JWT, RBAC in NestJS (SEC) 🔨 P8
 
 | ID | Question |
 |---|---|
 | SEC-1 | Authentication vs authorization |
-| SEC-2 | How do you implement security in a Spring Boot app? |
-| SEC-3 | How do you configure Spring Security? (`SecurityFilterChain` bean) |
-| SEC-4 | Core components: filter chain, AuthenticationManager, ProviderManager, AuthenticationProvider, UserDetailsService, SecurityContextHolder |
-| SEC-5 | Role of AuthenticationManager / ProviderManager |
-| SEC-6 | Several authentication methods — how to implement? ProviderManager loops through providers — how to speed it up? (`supports()`, separate filter chains per path) |
-| SEC-7 | What is UserDetailsService? How to define custom user details? |
-| SEC-8 | What is SecurityContext / SecurityContextHolder and why is it needed? |
-| SEC-9 | How do you add a custom filter? (`addFilterBefore`) |
-| SEC-10 | How do you verify roles? URL rules vs `@PreAuthorize` |
-| SEC-11 | How do you restrict access to methods? (`@EnableMethodSecurity`) |
-| SEC-12 | How do you secure REST APIs? |
-| SEC-13 | Where and how do you store passwords? (BCrypt/Argon2, never plain text) |
+| SEC-2 | How do you implement authentication in a NestJS app? |
+| SEC-3 | Guards and Passport strategies — how do they fit together? |
+| SEC-4 | Core pieces: Passport strategy, `validate()`, `AuthGuard('jwt')`, `request.user` |
+| SEC-5 | Supporting several authentication methods (several strategies; `AuthGuard(['jwt', 'api-key'])`) |
+| SEC-6 | Global guard (`APP_GUARD`) + `@Public()` opt-out — why secure by default? |
+| SEC-7 | Where does the current user live during a request? (`request.user`, `AsyncLocalStorage`) |
+| SEC-8 | How do you add API-key authentication? (custom guard or strategy) |
+| SEC-9 | How do you check roles? `RolesGuard` + `Reflector` + `@Roles()` |
+| SEC-10 | Guards at app, controller and handler level — how are they combined? |
+| SEC-11 | How do you harden a NestJS API? (`helmet`, CORS, `@nestjs/throttler`, `ValidationPipe` whitelist) |
+| SEC-12 | How do you secure REST APIs in general? |
+| SEC-13 | Where and how do you store passwords? (bcrypt/argon2, async hashing, never plain text) |
 | SEC-14 | What is a JWT? Structure (header.payload.signature) |
 | SEC-15 | How does JWT authentication work end to end? |
-| SEC-16 | ★ How does a resource server validate a JWT? (issuer, JWKS public key, expiry) |
-| SEC-17 | ★ Access token vs refresh token |
-| SEC-18 | ★ JWT vs server sessions; how to revoke a JWT |
+| SEC-16 | How does an API validate a JWT? (issuer, audience, JWKS public key, expiry) |
+| SEC-17 | Access token vs refresh token |
+| SEC-18 | JWT vs server sessions; how to revoke a JWT |
 | SEC-19 | What is OAuth2? Roles: resource owner, client, authorization server, resource server |
-| SEC-20 | ★ OAuth2 flows: authorization code + PKCE, client credentials |
-| SEC-21 | ★ OAuth2 vs OpenID Connect |
-| SEC-22 | How do you integrate OAuth2 with Spring Security? (Keycloak) |
-| SEC-23 | ★ RBAC vs ABAC |
-| SEC-24 | ★ CSRF — why can stateless JWT APIs disable it? |
-| SEC-25 | ★ CORS |
-| SEC-26 | ★ Service-to-service security (client credentials, mTLS) |
-| SEC-27 | ★ How do you secure Actuator endpoints? |
-| SEC-28 | ★ OWASP top risks: SQL injection, XSS, broken access control |
-| SEC-29 | ★ How do you make sure a user only sees their own orders? 🔨 P8 |
-| SEC-30 | ★ How do you test secured endpoints? |
+| SEC-20 | OAuth2 flows: authorization code + PKCE, client credentials |
+| SEC-21 | OAuth2 vs OpenID Connect |
+| SEC-22 | How do you integrate Keycloak with NestJS? (`passport-jwt` + `jwks-rsa`) |
+| SEC-23 | RBAC vs ABAC |
+| SEC-24 | CSRF — why don't stateless bearer-token APIs need CSRF tokens? |
+| SEC-25 | CORS |
+| SEC-26 | Service-to-service security (client credentials, mTLS) |
+| SEC-27 | How do you protect `/metrics` and health endpoints? |
+| SEC-28 | OWASP top risks: SQL injection, XSS, broken access control, prototype pollution |
+| SEC-29 | How do you make sure a user only sees their own orders? 🔨 P8 |
+| SEC-30 | How do you test secured endpoints? |
 
-## 12. Testing (T) 🔨 every part
+## 13. Testing (T) 🔨 every part
 
 | ID | Question |
 |---|---|
 | T-1 | Unit testing vs integration testing |
-| T-2 | What tools do you use? (JUnit 5, Mockito, AssertJ, Testcontainers, MockMvc) |
-| T-3 | What is a mock? |
-| T-4 | What is a spy? Mock vs spy vs stub |
-| T-5 | `doAnswer` vs `thenReturn` / `doReturn` |
-| T-6 | ★ `verify()` and `ArgumentCaptor` |
-| T-7 | `@ParameterizedTest` — how to use (`@CsvSource`, `@MethodSource`) |
+| T-2 | What tools do you use? (Jest, Supertest, `@nestjs/testing`, Testcontainers, k6) |
+| T-3 | What is a mock? (`jest.fn()`) |
+| T-4 | Mock vs spy vs stub (`jest.spyOn`) |
+| T-5 | `mockReturnValue` vs `mockResolvedValue` vs `mockImplementation` |
+| T-6 | `toHaveBeenCalledWith`, `mock.calls` — checking how a mock was used |
+| T-7 | Parameterised tests with `test.each` / `describe.each` |
 | T-8 | What is TDD? Red–green–refactor |
-| T-9 | How do you test a backend API? (MockMvc, RestAssured) |
-| T-10 | How do you write clean tests? (Arrange–Act–Assert, naming, one behavior per test) |
-| T-11 | ★ `@SpringBootTest` vs test slices (`@WebMvcTest`, `@DataJpaTest`) |
-| T-12 | ★ `@MockitoBean` (`@MockBean` before Boot 3.4) vs `@Mock` |
-| T-13 | ★ Testcontainers — why not H2? |
-| T-14 | ★ How do you test Kafka consumers/producers? |
-| T-15 | ★ How do you test concurrency? (two buyers, last item) 🔨 P2 |
-| T-16 | ★ Test pyramid |
-| T-17 | ★ Code coverage — what's a good number and why it's not enough |
-| T-18 | ★ Contract testing (Spring Cloud Contract, Pact) 📖 |
-| T-19 | ★ Flaky tests — causes and fixes |
+| T-9 | How do you test a backend API? (Supertest against the Nest app) |
+| T-10 | How do you write clean tests? (Arrange–Act–Assert, naming, one behaviour per test) |
+| T-11 | Unit test with `Test.createTestingModule` vs a full-app e2e test |
+| T-12 | `overrideProvider()` vs passing `useValue` mocks |
+| T-13 | Testcontainers — why not SQLite or an in-memory fake? |
+| T-14 | How do you test Kafka consumers and producers? |
+| T-15 | How do you test concurrency? (two buyers, last item, `Promise.all`) 🔨 P2 |
+| T-16 | Test pyramid |
+| T-17 | Code coverage (`jest --coverage`) — what's a good number and why it's not enough |
+| T-18 | Contract testing (Pact) 📖 |
+| T-19 | Flaky and async tests: forgotten `await`, open handles, fake timers |
 | T-20 | How do you test an application without code? (Postman, manual/exploratory, black-box) |
-| T-21 | ★ Load testing — what did you measure? (k6: req/s, p95) 🔨 P10 |
-| T-22 | ★ Testing secured endpoints (`@WithMockUser`, `jwt()`) 🔨 P8 |
-| T-23 | ★ Test data management (builders, fixtures, cleaning DB between tests) |
+| T-21 | Load testing — what did you measure? (k6: req/s, p95) 🔨 P10 |
+| T-22 | Testing secured endpoints (sign a test JWT, or override the guard) 🔨 P8 |
+| T-23 | Test data management (builders, fixtures, cleaning the DB between tests) |
 | T-24 | What tests did you write in your last project? |
 | T-25 | Your testing experience overall |
 
-## 13. Microservices & System Architecture (MS)
+## 14. Microservices and system architecture (MS)
 
 | ID | Question |
 |---|---|
 | MS-1 | Monolith vs microservices — pros and cons |
-| MS-2 | ★ What is a modular monolith? Why did you choose it? 🔨 |
-| MS-3 | ★ How do you decompose a system into services? |
+| MS-2 | What is a modular monolith? Why did you choose it? 🔨 |
+| MS-3 | How do you decompose a system into services? |
 | MS-4 | Sync (REST/gRPC) vs async (events) communication |
-| MS-5 | ★ Saga: choreography vs orchestration 🔨 P4 |
-| MS-6 | ★ Why avoid two-phase commit (2PC)? |
-| MS-7 | ★ How do you handle distributed transactions? |
-| MS-8 | ★ Eventual consistency — how do you explain it to the business? |
-| MS-9 | ★ Database per service |
-| MS-10 | Circuit breaker |
-| MS-11 | ★ Timeouts, retries with backoff, bulkhead |
-| MS-12 | ★ Idempotency across services |
+| MS-5 | Saga: choreography vs orchestration 🔨 P4 |
+| MS-6 | Why avoid two-phase commit (2PC)? |
+| MS-7 | How do you handle distributed transactions? |
+| MS-8 | Eventual consistency — how do you explain it to the business? |
+| MS-9 | Database per service |
+| MS-10 | Circuit breaker (`opossum` in Node) |
+| MS-11 | Timeouts (`AbortController`), retries with backoff, bulkhead |
+| MS-12 | Idempotency across services |
 | MS-13 | API Gateway |
 | MS-14 | Service discovery |
-| MS-15 | ★ Centralized configuration |
-| MS-16 | ★ Distributed tracing |
-| MS-17 | ★ Security between services |
-| MS-18 | ★ Containers and Kubernetes basics |
-| MS-19 | ★ Testing microservices |
-| MS-20 | ★ When should you NOT use microservices? |
+| MS-15 | Centralized configuration and secrets |
+| MS-16 | Distributed tracing |
+| MS-17 | Security between services |
+| MS-18 | Containers and Kubernetes basics |
+| MS-19 | Testing microservices |
+| MS-20 | When should you NOT use microservices? |
 
-## 14. Spring Cloud (CLOUD) 📖
+## 15. Microservices tooling in the Node.js world (CLOUD) 📖
 
 | ID | Question |
 |---|---|
-| CLOUD-1 | What is service discovery and how does Eureka handle it? |
-| CLOUD-2 | Why an API Gateway? What is Spring Cloud Gateway? |
-| CLOUD-3 | How does Spring Cloud Config Server work? Refreshing properties without restart (`@RefreshScope`, Bus) |
-| CLOUD-4 | Client-side load balancing and OpenFeign |
-| CLOUD-5 | ★ Resilience4j: circuit breaker, retry, rate limiter, bulkhead |
-| CLOUD-6 | ★ Micrometer Tracing (replaced Sleuth in Boot 3) |
-| CLOUD-7 | ★ Spring Cloud Stream |
-| CLOUD-8 | ★ On Kubernetes, what replaces Eureka and Config Server? |
+| CLOUD-1 | Service discovery on Kubernetes (DNS, Services) vs Consul |
+| CLOUD-2 | API gateway options (Kong, NGINX, cloud gateways, a NestJS gateway app) |
+| CLOUD-3 | Configuration and secrets (ConfigMaps, Secrets, Vault) — how does a Nest app read them? |
+| CLOUD-4 | `@nestjs/microservices`: `ClientProxy`, request-response vs event-based messaging |
+| CLOUD-5 | Resilience in Node: `opossum` circuit breaker, retries, timeouts, rate limiting |
+| CLOUD-6 | OpenTelemetry for Node.js: auto-instrumentation, trace context propagation |
+| CLOUD-7 | gRPC in NestJS (proto files, transport) |
+| CLOUD-8 | Serverless Node.js (AWS Lambda) — when does it fit, and cold starts |
 
-## 15. Design Patterns (DP)
+## 16. Design patterns (DP)
 
 | ID | Question |
 |---|---|
 | DP-1 | What design patterns have you used? |
-| DP-2 | ★ Where are they in your project? (Strategy: notification channels; Observer: domain events; Builder: DTOs/Order; Factory; Proxy: Spring AOP/`@Transactional`) |
-| DP-3 | What is the Singleton pattern? |
-| DP-4 | Create a singleton: eager and lazy initialization (code) |
-| DP-5 | Is Singleton thread-safe? |
-| DP-6 | Make it thread-safe (synchronized, double-checked locking + volatile, holder class, enum) |
-| DP-7 | Prevent breaking Singleton via reflection, serialization (`readResolve`), cloning |
-| DP-8 | Factory pattern — why use factories? Where in your app? |
-| DP-9 | Factory pattern — code example |
+| DP-2 | Where are they in your project? (Strategy: notification channels; Observer: domain events; Factory: `Order.place`, `useFactory` providers; Builder: test data; Decorator/Proxy: Nest decorators and interceptors; Chain of Responsibility: middleware and guards) |
+| DP-3 | What is the Singleton pattern? Why is a Node module or a Nest provider already a singleton? |
+| DP-4 | Write a singleton in TypeScript (private constructor + static instance) |
+| DP-5 | Is shared state in a singleton safe in Node? (single thread, but state leaks between requests) |
+| DP-6 | When is Singleton an anti-pattern? (testing, hidden global state) |
+| DP-7 | Dependency injection vs service locator |
+| DP-8 | Factory pattern — why use factories? Where in your app? 🔨 P2 |
+| DP-9 | Factory pattern — code example (static factory, Nest `useFactory`) |
 | DP-10 | Factory vs Abstract Factory |
 | DP-11 | Builder pattern — code example |
 | DP-12 | API Gateway pattern |
 | DP-13 | Circuit Breaker pattern |
-| DP-14 | Observer pattern (relation to Kafka / Spring events) |
-| DP-15 | Proxy pattern (how Spring uses it) |
-| DP-16 | ★ Strategy pattern 🔨 P5 |
-| DP-17 | Chain of Responsibility (Spring Security filter chain) |
-| DP-18 | ★ Template Method, Adapter, Decorator — one example each |
+| DP-14 | Observer pattern (relation to `EventEmitter` and Kafka) 🔨 P4 |
+| DP-15 | Proxy and Decorator patterns (how Nest decorators and interceptors wrap your code) |
+| DP-16 | Strategy pattern 🔨 P5 |
+| DP-17 | Chain of Responsibility (Express middleware, Nest guards) |
+| DP-18 | Template Method, Adapter, Decorator — one example each |
 
-## 16. Payments Domain (PAY) ★ — your resume, expect deep follow-ups
+## 17. Payments domain (PAY) — expect deep follow-ups
 
 | ID | Question |
 |---|---|
-| PAY-1 | Why never use `double` for money? |
+| PAY-1 | Why never use floating-point numbers for money? (`0.1 + 0.2` in JS) |
 | PAY-2 | How do you make a payment API idempotent? |
 | PAY-3 | How do you prevent a double charge? |
 | PAY-4 | Two requests spend the same wallet balance at once — what happens? 🔨 P4 |
@@ -443,41 +465,41 @@ Assume `employees(id, name, salary, dept_id, manager_id)`, `customers(id, name)`
 | PAY-19 | PCI basics: never store card numbers, tokenization |
 | PAY-20 | Payment provider webhooks: signature verification, duplicates, ordering |
 
-## 17. Observability (OBS) 🔨 P9
+## 18. Observability (OBS) 🔨 P9
 
 | ID | Question |
 |---|---|
 | OBS-1 | Metrics vs logs vs traces |
-| OBS-2 | What is p95 / p99 latency and why not average? |
-| OBS-3 | Micrometer, Prometheus, Grafana — how do they fit together? |
-| OBS-4 | What business metrics did you add? |
-| OBS-5 | Correlation / trace IDs with MDC |
+| OBS-2 | What is p95 / p99 latency and why not the average? |
+| OBS-3 | `prom-client`, Prometheus, Grafana — how do they fit together? |
+| OBS-4 | What business metrics did you add? And Node-specific ones (event-loop lag, heap)? |
+| OBS-5 | Correlation / trace IDs with `AsyncLocalStorage` |
 | OBS-6 | SLI vs SLO vs SLA |
 | OBS-7 | How do you set alerts that aren't noisy? |
 | OBS-8 | How did you debug a production issue? (story) |
 
-## 18. Docker, CI/CD, Deployment (OPS)
+## 19. Docker, CI/CD, deployment (OPS)
 
 | ID | Question |
 |---|---|
-| OPS-1 | ★ Image vs container |
-| OPS-2 | ★ Write a Dockerfile for a Spring Boot app |
-| OPS-3 | ★ Multi-stage builds; layer caching |
-| OPS-4 | ★ Docker Compose — what is it for? 🔨 P0 |
-| OPS-5 | ★ Volumes and networks |
-| OPS-6 | ★ Kubernetes: pod, deployment, service, configmap, secret |
-| OPS-7 | ★ Liveness vs readiness probes |
-| OPS-8 | ★ How do you pass config and secrets to a container? |
+| OPS-1 | Image vs container |
+| OPS-2 | Write a Dockerfile for a NestJS app (multi-stage, `npm ci --omit=dev`, non-root `node` user) |
+| OPS-3 | Multi-stage builds; layer caching (copy `package*.json` before the source) |
+| OPS-4 | Docker Compose — what is it for? 🔨 P0 |
+| OPS-5 | Volumes and networks |
+| OPS-6 | Kubernetes: pod, deployment, service, configmap, secret |
+| OPS-7 | Liveness vs readiness probes |
+| OPS-8 | How do you pass config and secrets to a container? |
 | OPS-9 | What is your CI/CD pipeline? 🔨 P10 |
-| OPS-10 | ★ Continuous integration vs delivery vs deployment |
-| OPS-11 | ★ Jira → branch → PR → CI → deploy: walk through it |
-| OPS-12 | ★ Blue-green vs canary vs rolling deployment |
-| OPS-13 | ★ How do you roll back? (including DB migrations) |
-| OPS-14 | ★ Environments: dev, staging, prod |
-| OPS-15 | ★ Where do secrets live in CI? |
-| OPS-16 | ★ What quality gates run in your pipeline? (tests, coverage, static analysis) |
+| OPS-10 | Continuous integration vs delivery vs deployment |
+| OPS-11 | Jira → branch → PR → CI → deploy: walk through it |
+| OPS-12 | Blue-green vs canary vs rolling deployment |
+| OPS-13 | How do you roll back? (including DB migrations) |
+| OPS-14 | Environments: dev, staging, prod |
+| OPS-15 | Where do secrets live in CI? |
+| OPS-16 | What quality gates run in your pipeline? (lint, type check, tests, coverage, `npm audit`) |
 
-## 19. Git & GitHub (GIT)
+## 20. Git and GitHub (GIT)
 
 | ID | Question |
 |---|---|
@@ -486,33 +508,33 @@ Assume `employees(id, name, salary, dept_id, manager_id)`, `customers(id, name)`
 | GIT-3 | `git pull` vs `git pull --rebase` |
 | GIT-4 | `git add` vs `git commit` |
 | GIT-5 | `git stash` |
-| GIT-6 | ★ Merge vs rebase — when to use which |
-| GIT-7 | ★ `git reset` vs `git revert` |
-| GIT-8 | ★ `git cherry-pick` |
-| GIT-9 | ★ How do you resolve a merge conflict? |
-| GIT-10 | ★ Branching strategies: GitFlow vs trunk-based |
+| GIT-6 | Merge vs rebase — when to use which |
+| GIT-7 | `git reset` vs `git revert` |
+| GIT-8 | `git cherry-pick` |
+| GIT-9 | How do you resolve a merge conflict? |
+| GIT-10 | Branching strategies: GitFlow vs trunk-based |
 
-## 20. System Design (SD)
+## 21. System design (SD)
 
 Answer framework: **requirements → estimates → API → data model → high-level design → deep dive →
 bottlenecks & trade-offs.**
 
 | ID | Question |
 |---|---|
-| SD-1 | ★ Design an e-commerce checkout (use your project!) 🔨 |
-| SD-2 | ★ Design a payment system / wallet |
-| SD-3 | ★ Design a URL shortener |
-| SD-4 | ★ Design a rate limiter (token bucket, sliding window) |
-| SD-5 | ★ Add a caching layer — where and how? |
-| SD-6 | ★ Design a notification system |
-| SD-7 | ★ How do you scale reads? Writes? |
-| SD-8 | ★ How do you scale a database? (indexes → replicas → partitioning → sharding) |
-| SD-9 | ★ Design an idempotent API |
-| SD-10 | ★ Load balancers: L4 vs L7, algorithms |
-| SD-11 | ★ Strong vs eventual consistency — where did you choose each? |
-| SD-12 | ★ Back-of-the-envelope estimation (QPS, storage) |
+| SD-1 | Design an e-commerce checkout (use your project!) 🔨 |
+| SD-2 | Design a payment system / wallet |
+| SD-3 | Design a URL shortener |
+| SD-4 | Design a rate limiter (token bucket, sliding window) |
+| SD-5 | Add a caching layer — where and how? |
+| SD-6 | Design a notification system |
+| SD-7 | How do you scale reads? Writes? |
+| SD-8 | How do you scale a database? (indexes → replicas → partitioning → sharding) |
+| SD-9 | Design an idempotent API |
+| SD-10 | Load balancers: L4 vs L7, algorithms |
+| SD-11 | Strong vs eventual consistency — where did you choose each? |
+| SD-12 | Back-of-the-envelope estimation (QPS, storage) |
 
-## 21. Behavioral (BQ)
+## 22. Behavioral (BQ)
 
 Use **STAR**: Situation → Task → Action (most time here, say "I") → Result (numbers if possible).
 Prepare 5–6 stories and reuse them across questions.
@@ -526,21 +548,23 @@ Prepare 5–6 stories and reuse them across questions.
 | BQ-5 | Strengths and weaknesses |
 | BQ-6 | Why do you want to change your current role? |
 | BQ-7 | Where do you see yourself in five years? |
-| BQ-8 | How do you keep improving your Java, SQL, and Spring skills? |
-| BQ-9 | ★ Tell me about a production incident you handled |
-| BQ-10 | ★ A disagreement with a teammate or manager — what happened? |
-| BQ-11 | ★ A time you missed a deadline or made a mistake |
-| BQ-12 | ★ A time you improved performance (numbers) |
-| BQ-13 | ★ How do you handle unclear requirements? |
-| BQ-14 | ★ A time you mentored someone or led a feature |
-| BQ-15 | ★ How do you use AI tools in development? (Boot 2→3 migration with Claude Code — and how you verified it) |
-| BQ-16 | ★ How do you prioritize when everything is urgent? |
-| BQ-17 | ★ Questions to ask the interviewer (team, on-call, tech stack, what success looks like in 6 months) |
+| BQ-8 | How do you keep improving your TypeScript, Node.js, NestJS and SQL skills? |
+| BQ-9 | Tell me about a production incident you handled |
+| BQ-10 | A disagreement with a teammate or manager — what happened? |
+| BQ-11 | A time you missed a deadline or made a mistake |
+| BQ-12 | A time you improved performance (numbers) |
+| BQ-13 | How do you handle unclear requirements? |
+| BQ-14 | A time you mentored someone or led a feature |
+| BQ-15 | How do you use AI tools in development — and how do you verify their output? |
+| BQ-16 | How do you prioritize when everything is urgent? |
+| BQ-17 | Questions to ask the interviewer (team, on-call, tech stack, what success looks like in 6 months) |
+| BQ-18 | How did you learn a new stack (TypeScript/NestJS) quickly? What was hardest? |
 
-**Stories to prepare from your resume:**
+**Stories to prepare:**
 1. Refunds module (design + over-refund protection)
 2. Kafka retry/DLQ (a failure you made recoverable)
 3. Idempotency + reconciliation (a money bug you prevented or found)
-4. Spring Boot 2→3 migration with AI assistance (~60% faster)
-5. A conflict or tough trade-off
-6. A mistake and what you changed afterwards
+4. A framework migration or upgrade done with AI assistance, and how tests proved it was safe (behavioral stories can come from any stack you have worked in)
+5. Learning TypeScript, Node.js and NestJS from scratch and shipping this project
+6. A conflict or tough trade-off
+7. A mistake and what you changed afterwards

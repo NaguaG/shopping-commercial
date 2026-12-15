@@ -9,7 +9,7 @@ Instead of one big app where every class can touch every table, we split the sys
 
 - owns **one business area** (catalog, orders, payments…)
 - owns **its own tables** — no other module reads or writes them directly
-- exposes a small **public API** (Java interface) and **events** (Kafka)
+- exposes a small **public API** (a TypeScript abstract class used as a NestJS injection token) and **events** (Kafka)
 - uses its **own vocabulary** ("ubiquitous language")
 
 | DDD term | Meaning | Example in this project |
@@ -18,21 +18,21 @@ Instead of one big app where every class can touch every table, we split the sys
 | **Bounded context** | A module with clear borders and its own model | Orders, Payments |
 | **Ubiquitous language** | Words the business and code both use | "Order is CONFIRMED", "Wallet is debited" |
 | **Entity** | Object with an identity that changes over time | `Order`, `Wallet` |
-| **Value object** | Object defined only by its values, immutable | `Money(amount, currency)` |
+| **Value object** | Object defined only by its values, immutable (`readonly` fields) | `Money.of(amount, currency)` |
 | **Aggregate** | Cluster of objects changed together as one unit; one *root* | `Order` (root) + `OrderItem`s |
 | **Domain event** | Fact that already happened, past tense | `OrderCreated`, `PaymentCompleted` |
-| **Repository** | Loads/saves an aggregate | `OrderRepository` |
+| **Repository** | Loads/saves an aggregate | `OrderRepository` (wraps a TypeORM repository) |
 
 **Rules we follow**
 1. A module never queries another module's tables. It calls the other module's API or reacts to its events.
-2. Modules reference each other **by ID only** (`orderId`, `userId`), never by JPA relations across modules.
+2. Modules reference each other **by ID only** (`orderId`, `userId`), never by TypeORM relations (`@ManyToOne` etc.) across modules.
 3. One transaction changes **one aggregate** (exception: checkout reserves stock + saves order in one DB transaction — see §6).
-4. Money is never `double`. Use `long` minor units (cents) + currency.
+4. Money is never a float like `19.99`. Use integer minor units (cents, `1999`) + currency. In TypeScript, check with `Number.isSafeInteger`.
 
 ## 2. Architecture style: modular monolith
 
-One Spring Boot application, one deployment, one PostgreSQL database —
-but **one Maven module and one DB schema per bounded context**.
+One NestJS application (one Node.js process), one deployment, one PostgreSQL database —
+but **one NestJS module (its own folder under `src/modules/`) and one DB schema per bounded context**.
 
 Why not microservices? Same DDD boundaries, far less infrastructure. Because modules talk
 through APIs and Kafka events, any module can later be extracted into its own service.
@@ -48,7 +48,7 @@ through APIs and Kafka events, any module can later be extracted into its own se
 | **Payments** | Wallet balance, charging orders | `Wallet`, `Payment` | Postgres `payments` |
 | **Refunds** | Returning money for an order | `Refund` | Postgres `refunds` |
 | **Ledger** | Immutable double-entry record of all money movement | `JournalEntry` (+ lines) | Postgres `ledger` |
-| **Notifications** | Email + in-app messages | `Notification` | Postgres `notifications` + MailHog |
+| **Notifications** | Email + in-app messages | `Notification` | Postgres `notifications` + Mailpit (local SMTP) |
 | **Reconciliation** | Scheduled check: payments/refunds vs ledger | `ReconciliationRun` | Postgres `reconciliation` |
 
 **Identity** is not a module: Keycloak issues the JWT, and the `sub` claim (a UUID) is the `userId`
@@ -76,7 +76,7 @@ flowchart LR
 ```
 
 - **Solid arrow with an event name** = asynchronous, via Kafka.
-- **Solid arrow with "API"/"reads"** = synchronous Java call to that module's public interface.
+- **Solid arrow with "API"/"reads"** = an in-process method call (with `await`) on that module's public API class, injected by NestJS.
 
 ## 5. Domain events (Kafka)
 
@@ -92,6 +92,8 @@ All events carry: `eventId` (UUID), `eventType`, `occurredAt`, `orderId` or `use
 | `PaymentFailed` | `payments` | Payments | Orders, Notifications | orderId, userId, reason |
 | `WalletToppedUp` | `wallets` | Payments | Ledger | userId, amount |
 | `RefundCompleted` | `refunds` | Refunds | Orders, Ledger, Notifications | refundId, orderId, userId, amount |
+
+Event payloads are TypeScript types in the producer's `api/events.ts`, so consumers import the type, not the producer's internals.
 
 Failure handling (build step 5): each consumer gets `<topic>.retry` with exponential backoff,
 then `<topic>.dlq`. `POST /admin/dlq/replay` re-publishes DLQ messages.
@@ -128,15 +130,17 @@ the compensation is **cancel order + release stock**.
 
 ## 8. REST API (first draft)
 
+Paths use NestJS route syntax (`:id` is a route parameter, read with `@Param('id')`).
+
 | Method | Path | Role | Module |
 |---|---|---|---|
-| GET | `/products`, `/products/{id}` | public | Catalog |
+| GET | `/products`, `/products/:id` | public | Catalog |
 | POST/PUT | `/admin/products` | ADMIN | Catalog |
 | GET | `/cart` | CUSTOMER | Cart |
 | POST | `/cart/items` | CUSTOMER | Cart |
-| DELETE | `/cart/items/{productId}` | CUSTOMER | Cart |
+| DELETE | `/cart/items/:productId` | CUSTOMER | Cart |
 | POST | `/orders` (header `Idempotency-Key`) | CUSTOMER | Orders |
-| GET | `/orders`, `/orders/{id}` | CUSTOMER | Orders |
+| GET | `/orders`, `/orders/:id` | CUSTOMER | Orders |
 | GET | `/wallet` | CUSTOMER | Payments |
 | POST | `/wallet/top-ups` (header `Idempotency-Key`) | CUSTOMER | Payments |
 | POST | `/admin/refunds` (header `Idempotency-Key`) | ADMIN | Refunds |

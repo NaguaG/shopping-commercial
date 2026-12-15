@@ -7,10 +7,14 @@
 - **No foreign keys across schemas.** Other modules' IDs are stored as plain columns
   (`user_id`, `order_id`). Foreign keys exist only *inside* a module (e.g. `order_items → orders`).
 - **Money = `BIGINT` in minor units** (cents) + `currency CHAR(3)`. Never `FLOAT`/`DOUBLE`.
-- **IDs = `UUID`** (generated in Java). `user_id` = Keycloak JWT `sub`.
+  The `pg` driver returns `BIGINT` as a **string** (to avoid precision loss), so every money column
+  uses a TypeORM column transformer that turns it into an integer `number` and throws if it is not
+  a safe integer (see below).
+- **IDs = `UUID`** (generated in TypeScript with `crypto.randomUUID()`). `user_id` = Keycloak JWT `sub`.
 - **Timestamps = `TIMESTAMPTZ`** (UTC).
-- **`version` column** on mutable aggregates for JPA optimistic locking (`@Version`).
-- Schemas are created with **Flyway** migrations, one file per module.
+- **`version` column** on mutable aggregates for TypeORM optimistic locking (`@VersionColumn`).
+- Schemas are created with **TypeORM migrations** (plain SQL inside `up()` / `down()`), one folder per
+  module: `src/modules/<module>/infrastructure/migrations/`. Never use `synchronize: true` outside throwaway experiments.
 - Cart lives in **Redis**, so it has no table.
 
 ## Build order (create schemas in this order)
@@ -81,6 +85,40 @@ erDiagram
 
 (Lines between boxes = real foreign keys inside a module. Everything else is linked by ID only.)
 
+### How a table maps to TypeScript (example: `catalog.products`)
+
+```ts
+// src/modules/catalog/infrastructure/product.entity.ts
+import { Column, Entity, PrimaryColumn, VersionColumn } from 'typeorm';
+import { moneyTransformer } from '../../../shared/money.transformer';
+
+@Entity({ schema: 'catalog', name: 'products' })
+export class ProductEntity {
+  @PrimaryColumn('uuid') id!: string;
+  @Column({ length: 64, unique: true }) sku!: string;
+  @Column({ length: 200 }) name!: string;
+  @Column({ type: 'bigint', name: 'price_amount', transformer: moneyTransformer }) priceAmount!: number;
+  @Column({ type: 'char', length: 3 }) currency!: string;
+  @Column('int') stock!: number;
+  @VersionColumn() version!: number;
+}
+
+// src/shared/money.transformer.ts — BIGINT comes back from pg as a string
+export const moneyTransformer = {
+  to: (value: number) => value,
+  from: (value: string | null) => {
+    if (value === null) return null;
+    const n = Number(value);
+    if (!Number.isSafeInteger(n)) throw new Error(`Unsafe money amount: ${value}`);
+    return n;
+  },
+};
+```
+
+The `ProductEntity` class is the **persistence model** (infrastructure). The `Product` class in
+`domain/` is the **domain model** with the business rules. A small mapper converts between them, so
+the domain never depends on TypeORM. (`!` tells TypeScript "TypeORM will set this field".)
+
 ---
 
 ## Step 1 — `catalog`
@@ -107,9 +145,21 @@ CREATE INDEX idx_products_status_name ON catalog.products (status, name);  -- pr
 
 Stock reservation (no overselling):
 ```sql
-UPDATE catalog.products SET stock = stock - :qty, version = version + 1
-WHERE id = :productId AND stock >= :qty;     -- 0 rows updated = out of stock
+UPDATE catalog.products SET stock = stock - $1, version = version + 1
+WHERE id = $2 AND stock >= $1;     -- 0 rows updated = out of stock
 ```
+
+In TypeScript (TypeORM query builder; `affected` is the number of updated rows):
+```ts
+const result = await this.repo
+  .createQueryBuilder()
+  .update(ProductEntity)
+  .set({ stock: () => 'stock - :qty', version: () => 'version + 1' })
+  .where('id = :id AND stock >= :qty', { id: productId, qty })
+  .execute();
+if (result.affected === 0) throw new OutOfStockError(productId);
+```
+Postgres placeholders are `$1, $2…`. TypeORM's query builder uses named `:params` and converts them.
 
 ## Step 1 — `orders`
 
@@ -165,7 +215,8 @@ CREATE INDEX idx_outbox_unpublished ON orders.outbox (created_at) WHERE publishe
 ```
 
 The order row and its outbox row are saved in **the same transaction**. A scheduled publisher
-sends unpublished rows to Kafka and sets `published_at`. So an event is never lost even if
+(`@Interval` from `@nestjs/schedule`) reads a batch with `SELECT … FOR UPDATE SKIP LOCKED`,
+sends the rows to Kafka and sets `published_at`. So an event is never lost even if
 Kafka is down at checkout time.
 
 ## Step 3 — `payments`
@@ -216,8 +267,8 @@ CREATE TABLE payments.processed_events (
 
 Wallet debit (no double spending):
 ```sql
-UPDATE payments.wallets SET balance_amount = balance_amount - :amount, version = version + 1
-WHERE user_id = :userId AND balance_amount >= :amount;   -- 0 rows = insufficient funds
+UPDATE payments.wallets SET balance_amount = balance_amount - $1, version = version + 1
+WHERE user_id = $2 AND balance_amount >= $1;   -- 0 rows = insufficient funds
 ```
 
 ## Step 4 — `ledger`
@@ -336,3 +387,10 @@ CREATE TABLE reconciliation.reconciliation_issues (
 |---|---|---|---|
 | `cart:{userId}` | Hash | field `productId` → quantity | 7 days, refreshed on change |
 | `product:{productId}` | String | product JSON | 10 minutes; deleted when admin updates the product |
+
+Redis is accessed with the `ioredis` client:
+```ts
+const key = `cart:${userId}`;
+await redis.hincrby(key, productId, qty);   // add qty of a product
+await redis.expire(key, 7 * 24 * 3600);     // refresh the 7-day TTL
+```
